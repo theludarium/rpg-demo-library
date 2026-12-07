@@ -25,7 +25,7 @@ Try-before-you-buy demos of tabletop roleplaying games. Each demo is a short int
 
 - `index.html`: the library front page
 - `games/<game>/index.html`: one self-contained page per demo (no build step)
-- `store.js`: product list and Lemon Squeezy checkout links. Paste a checkout link into a product's `checkout` field and its demo shows a Buy button instead of "coming soon". Paid PDFs are never stored in this repo. Paste an Amazon paperback link into `paperback` and the demo's buy panel and the front-page shop list add a paperback button.
+- `store.js`: product list. Each `checkout` field holds the PDF's free download page on theludarium.com (the PDFs are free for an email address since 2026-12-07); while it is empty the demo shows "coming soon". The PDFs are never stored in this repo. Paste an Amazon paperback link into `paperback` and the demo's buy panel and the front-page shop list add a paperback button.
 
 Served at [theludarium.com/rpg-demo-library](https://theludarium.com/rpg-demo-library/). The website repo (theludarium/website) includes this repo as a git submodule and copies the demos in at build time, so a change here goes live after the submodule is updated there.
 

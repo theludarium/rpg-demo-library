@@ -214,7 +214,7 @@ footer a{color:inherit}
   list.innerHTML=Object.keys(P).map(function(k){var p=P[k];
     return '<div class="shop-item"><div style="min-width:0"><b>'+esc(p.name)+'</b><small>'+esc(p.game)+(p.pages?' · '+p.pages+' pages':'')+'</small></div><div class="acts">'+
       (p.demo?'<a href="'+esc(p.demo)+'">Demo</a>':'')+
-      (p.checkout?'<a class="buy" href="'+esc(p.checkout)+'" target="_blank" rel="noopener">Buy '+esc(p.price||'')+'</a>':'<span class="soon-btn">Soon · '+esc(p.price||'')+'</span>')+
+      (p.checkout?'<a class="buy" href="'+esc(p.checkout)+'" target="_blank" rel="noopener">Free PDF</a>':'<span class="soon-btn">Soon · '+esc(p.price||'')+'</span>')+
       (p.paperback?'<a href="'+esc(p.paperback)+'" target="_blank" rel="noopener">Paperback</a>':'')+
       '</div></div>';}).join('');
 })();
