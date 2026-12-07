@@ -1,7 +1,7 @@
 /* RPG Demo Library: always-available "Full adventure PDF" button.
    Include after store.js:  <script src="../../buy.js" data-product="product-id" defer></script>
    Shows a fixed corner button on every demo page. Clicking it opens a small panel
-   with the product and a Buy button (or "coming soon" while the checkout link is empty),
+   with the product and a free download button (or "coming soon" while the checkout link is empty),
    plus a "Paperback on Amazon" button when the product has a paperback link. */
 (function () {
   var me = document.currentScript;
@@ -74,7 +74,7 @@
           '</ul>' +
           '<div class="rdl-row">' +
             (live
-              ? '<a class="rdl-go" href="' + esc(p.checkout) + '" target="_blank" rel="noopener">Buy the PDF' + (p.price ? ' · ' + esc(p.price) : '') + '</a><span class="rdl-note">Instant download. Secure checkout by Lemon Squeezy.</span>'
+              ? '<a class="rdl-go" href="' + esc(p.checkout) + '" target="_blank" rel="noopener">Get the PDF free</a><span class="rdl-note">Free with your email address.</span>'
               : '<span class="rdl-go" aria-disabled="true">PDF coming soon' + (p.price ? ' · ' + esc(p.price) : '') + '</span><span class="rdl-note">The store opens soon.</span>') +
           '</div>' +
           (p.paperback
