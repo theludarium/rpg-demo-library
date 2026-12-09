@@ -1,8 +1,10 @@
 /* RPG Demo Library: always-available "Full adventure PDF" button.
    Include after store.js:  <script src="../../buy.js" data-product="product-id" defer></script>
-   Shows a fixed corner button on every demo page. Clicking it opens a small panel
-   with the product and a free download button (or "coming soon" while the checkout link is empty),
-   plus a "Paperback on Amazon" button when the product has a paperback link. */
+   Shows a fixed corner button on every demo page. When the PDF is live and there is no
+   paperback, the button is a plain link straight to the free download page (one click).
+   Otherwise clicking it opens a small panel with the product and a free download button
+   (or "coming soon" while the checkout link is empty), plus a "Paperback on Amazon" button
+   when the product has a paperback link. */
 (function () {
   var me = document.currentScript;
   var id = me && me.getAttribute('data-product');
@@ -16,7 +18,7 @@
     var css = document.createElement('style');
     css.textContent = [
       '.rdl-buy-btn{position:fixed;z-index:60;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:max(16px, env(safe-area-inset-right,0px));',
-      'display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;',
+      'display:flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;',
       'background:#14171C;color:#fff;padding:9px 14px 9px 11px;border-radius:999px;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 18px rgba(0,0,0,.35);transition:transform .15s}',
       '.rdl-buy-btn:hover{transform:translateY(-1px)}',
       '.rdl-buy-btn:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}',
@@ -48,6 +50,21 @@
     document.head.appendChild(css);
 
     var book = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>';
+    // One click: with a live PDF and no paperback there is nothing to choose, so the
+    // button links straight to the download page. data-ott-event counts the click on theludarium.com.
+    if (live && !p.paperback) {
+      var link = document.createElement('a');
+      link.className = 'rdl-buy-btn';
+      link.href = p.checkout;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('data-ott-event', 'store_click');
+      link.setAttribute('aria-label', 'Get the full adventure PDF free: ' + p.name + ' (opens in a new tab)');
+      link.innerHTML = book + '<span class="rdl-long">Full adventure PDF</span><span class="rdl-short">PDF</span><span class="rdl-price">Free</span>';
+      document.body.appendChild(link);
+      return;
+    }
+
     var btn = document.createElement('button');
     btn.className = 'rdl-buy-btn';
     btn.type = 'button';
